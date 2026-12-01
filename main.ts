@@ -1,12 +1,15 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Emberhollow — Survive the Long Night (Node 22, standard library only), an entry for
+// best-survival-game-20261130-2200: a top-down 2D survival game where Wren the warden
+// gathers wood, stone and berries by day, builds a campfire and spike fences, and holds
+// out against gloomhounds that hunt at night but will not enter firelight. Hunger drains,
+// berries restore it, fire heals, and surviving 5 nights wins. The game is this
+// directory's game/ folder, plain static files a desktop browser loads offline
+// (game/index.html and its ES modules, no library and no network request), and the
+// program hands it in. It copies game/ and screenshots/ from beside this file to
+// /output and writes /output/dossier.json, the summary the judge reads, with the
+// vendored make.fun library. The 4 screenshots in screenshots/ (the first by name is
+// the cover) are real renders of the game's own code: day, gathering, night, and the
+// built-up camp.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +24,38 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// ---- Emberhollow preflight: refuse to hand in a broken valley ----
+// The dossier caps below would catch a missing page or a bad screenshot count only
+// after copying; check the two things Emberhollow cannot play without first, so a
+// bad checkout fails here with the game's own words instead of shipping a dossier
+// for a valley with no front door or no pictures of the long night.
+const preflight: string[] = [];
+const emberIndex = join(here, 'game', 'index.html');
+if (!existsSync(emberIndex)) {
+  preflight.push('Emberhollow: game/index.html is missing — the valley has no front door, Wren cannot start');
+} else if (!lstatSync(emberIndex).isFile()) {
+  preflight.push('Emberhollow: game/index.html is not a file — the valley has no front door, Wren cannot start');
+}
+const emberShots = join(here, 'screenshots');
+if (!existsSync(emberShots)) {
+  preflight.push('Emberhollow: screenshots/ is missing — no pictures of the long night to show the judge');
+} else {
+  const shots = readdirSync(emberShots, { withFileTypes: true })
+    .filter((e) => e.isFile() && !e.name.startsWith('.') && /\.(png|jpe?g)$/i.test(e.name))
+    .map((e) => e.name)
+    .sort();
+  if (shots.length === 0) {
+    preflight.push('Emberhollow: screenshots/ holds no PNG or JPEG — no pictures of the long night to show the judge');
+  } else if (shots.length > 4) {
+    preflight.push(`Emberhollow: screenshots/ holds ${shots.length} images (max 4) — the judge only reads the first four nights`);
+  }
+}
+if (preflight.length > 0) {
+  for (const line of preflight) console.error(line);
+  console.error('Emberhollow: preflight failed — fix the valley before handing it in.');
+  process.exit(1);
+}
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
