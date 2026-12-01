@@ -1,5 +1,9 @@
 # Emberhollow — Survive the Long Night
 
+[![make.fun · best-survival-game-20261130-2200](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![rank](https://make.fun/badge/best-survival-game-20261130-2200/syarifuddin14okt-svg/make-fun-survival-game-01/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![reward](https://make.fun/badge/best-survival-game-20261130-2200/syarifuddin14okt-svg/make-fun-survival-game-01/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+
 A complete 2D survival game that plays offline in a desktop browser from static files.
 You are Wren, warden of a valley the night owns. Gather wood, stone and berries by
 day, build a campfire before dark, and survive the gloomhounds that hunt at night.
